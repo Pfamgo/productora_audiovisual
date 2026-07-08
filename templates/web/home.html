@@ -1,0 +1,71 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<section class="relative bg-gray-950 py-20 px-4 text-center overflow-hidden bg-cover bg-center" style="background-image: url('{% static "images/Audiovisual.jpg" %}');">
+    <div class="absolute inset-0 bg-black/70"></div>
+    <div class="max-w-3xl mx-auto relative z-10">
+        <h1 class="text-4xl md:text-6xl font-extrabold tracking-tight text-white mb-6">
+            Transformamos tus Eventos en <span class="text-blue-500">Experiencias Digitales</span>
+        </h1>
+        <p class="text-lg text-gray-400 mb-8">Arriendo de Audio, Circuitos Cerrados de TV y Transmisiones Streaming de Alta Definición.</p>
+        <a href="#contacto" class="bg-blue-600 hover:bg-blue-700 text-white font-semibold px-6 py-3 rounded shadow transition">Cotizar Servicio</a>
+    </div>
+</section>
+
+<section id="nosotros" class="max-w-6xl mx-auto px-4 py-16 border-b border-gray-800">
+    <div class="grid md:grid-cols-2 gap-12">
+        <div class="bg-gray-800/50 p-8 rounded-xl border border-gray-700">
+            <h2 class="text-2xl font-bold text-blue-400 mb-4">Nuestra Misión</h2>
+            <p class="text-gray-300 leading-relaxed">{{ empresa.mision }}</p>
+        </div>
+        <div class="bg-gray-800/50 p-8 rounded-xl border border-gray-700">
+            <h2 class="text-2xl font-bold text-blue-400 mb-4">Nuestra Visión</h2>
+            <p class="text-gray-300 leading-relaxed">{{ empresa.vision }}</p>
+        </div>
+    </div>
+</section>
+
+<section id="servicios" class="max-w-6xl mx-auto px-4 py-16 border-b border-gray-800">
+    <h2 class="text-3xl font-bold text-center mb-12">Nuestros Servicios Profesionales</h2>
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        {% for servicio in servicios %}
+        <div class="bg-gray-800 p-6 rounded-lg border border-gray-700 flex flex-col justify-between">
+            <div>
+                <div class="text-blue-500 mb-4">
+                    {% if servicio.icono_svg %}
+                        {{ servicio.icono_svg|safe }}
+                    {% else %}
+                        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"></path></svg>
+                    {% endif %}
+                </div>
+                <h3 class="text-xl font-semibold mb-2">{{ servicio.get_nombre_display }}</h3>
+                <p class="text-sm text-gray-400">{{ servicio.descripcion }}</p>
+            </div>
+        </div>
+        {% empty %}
+        <p class="col-span-full text-center text-gray-500">Cargando servicios en el panel de administración...</p>
+        {% endfor %}
+    </div>
+</section>
+
+<section id="contacto" class="max-w-xl mx-auto px-4 py-16">
+    <div class="bg-gray-950 p-8 rounded-xl border border-gray-800">
+        <h2 class="text-2xl font-bold text-center mb-2">Hablemos de tu Proyecto</h2>
+        <p class="text-sm text-gray-400 text-center mb-8">Completa el formulario y te enviaremos una cotización técnica a la brevedad.</p>
+
+        <form method="POST" class="space-y-4">
+            {% csrf_token %}
+            {% for field in form %}
+                <div>
+                    <label class="block text-xs font-semibold uppercase tracking-wider text-gray-400 mb-1">{{ field.label }}</label>
+                    {{ field }}
+                </div>
+            {% endfor %}
+            <button type="submit" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 rounded transition cursor-pointer mt-4">
+                Enviar Solicitud
+            </button>
+        </form>
+    </div>
+</section>
+{% endblock %}
